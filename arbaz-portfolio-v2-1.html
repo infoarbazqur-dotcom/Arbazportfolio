@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbaz Qureshi — Digital Marketing Specialist, Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — LUXURY DARK / LIGHT THEME
+═══════════════════════════════════════════ */
+:root {
+  --gold:       #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim:   rgba(201,168,76,0.15);
+  --gold-border:rgba(201,168,76,0.25);
+
+  /* Dark theme (default) */
+  --bg:         #09090B;
+  --bg2:        #0F0F12;
+  --surface:    #131318;
+  --card:       #18181F;
+  --border:     #242430;
+  --border2:    #2E2E3A;
+  --text:       #F0EDE8;
+  --text2:      #A09D98;
+  --text3:      #5A5760;
+  --accent:     #C9A84C;
+  --accent-rgb: 201,168,76;
+  --shadow:     rgba(0,0,0,0.6);
+  --glow:       rgba(201,168,76,0.12);
+}
+
+[data-theme="light"] {
+  --bg:         #FAFAF8;
+  --bg2:        #F3F2EE;
+  --surface:    #ECEAE4;
+  --card:       #FFFFFF;
+  --border:     #E0DDD6;
+  --border2:    #D0CCC3;
+  --text:       #1A1814;
+  --text2:      #6B6560;
+  --text3:      #A09D98;
+  --shadow:     rgba(0,0,0,0.12);
+  --glow:       rgba(201,168,76,0.08);
+}
+
+/* ═══════════════ RESET & BASE ═══════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s, transform 0.08s;
+}
+body:hover .cursor-ring { opacity: 1; }
+
+/* NOISE TEXTURE */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+/* AMBIENT GLOW */
+.ambient {
+  position: fixed; border-radius: 50%;
+  filter: blur(140px); pointer-events: none; z-index: 0;
+}
+.amb1 { width:700px;height:700px;background:rgba(201,168,76,0.04);top:-200px;right:-200px; }
+.amb2 { width:500px;height:500px;background:rgba(201,168,76,0.03);bottom:0;left:-150px; }
+
+/* ═══════════════ NAV ═══════════════ */
+nav {
+  position: fixed; top:0; left:0; right:0;
+  z-index: 500;
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(9,9,11,0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s, border-color 0.4s;
+}
+[data-theme="light"] nav { background: rgba(250,250,248,0.8); }
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.nav-logo em { font-style: italic; color: var(--gold); }
+
+.nav-center { display:flex; gap:36px; list-style:none; }
+.nav-center a {
+  color: var(--text3);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-center a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.3s ease;
+}
+.nav-center a:hover { color: var(--gold); }
+.nav-center a:hover::after { right: 0; }
+
+.nav-right { display:flex; gap:12px; align-items:center; }
+
+.theme-toggle {
+  width: 42px; height: 22px;
+  background: var(--border2);
+  border-radius: 11px;
+  border: none;
+  cursor: none;
+  position: relative;
+  transition: background 0.3s;
+}
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  transition: transform 0.3s;
+}
+[data-theme="light"] .theme-toggle::after { transform: translateX(20px); }
+[data-theme="light"] .theme-toggle { background: var(--gold-dim); }
+
+.nav-hire {
+  background: var(--gold);
+  color: #09090B;
+  padding: 9px 22px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.nav-hire:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+/* ═══════════════ HERO ═══════════════ */
+.hero {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  align-items: center;
+  padding: 72px 48px 0;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  animation: riseUp 0.8s ease both;
+}
+.hero-eyebrow-line { width:40px; height:1px; background:var(--gold); }
+.hero-eyebrow-text {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-eyebrow-dot {
+  width:5px; height:5px; border-radius:50%;
+  background: var(--gold);
+  animation: breathe 2.5s ease infinite;
+}
+@keyframes breathe { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  animation: riseUp 0.8s 0.1s ease both;
+}
+.hero-name .italic { font-style: italic; color: var(--gold); }
+
+.hero-title {
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 32px;
+  animation: riseUp 0.8s 0.18s ease both;
+}
+
+.hero-bio {
+  font-size: 1rem;
+  color: var(--text2);
+  line-height: 1.85;
+  max-width: 520px;
+  font-weight: 300;
+  margin-bottom: 44px;
+  animation: riseUp 0.8s 0.25s ease both;
+}
+.hero-bio strong { color: var(--text); font-weight: 500; }
+.hero-bio .highlight { color: var(--gold); font-weight: 500; }
+
+.hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: riseUp 0.8s 0.35s ease both;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #09090B;
+  padding: 14px 32px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-flex; align-items:center; gap:8px;
+}
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 12px 32px rgba(201,168,76,0.3); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  padding: 14px 32px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: all 0.3s;
+  display: inline-flex; align-items:center; gap:8px;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform:translateY(-2px); }
+
+/* HERO CARD */
+.hero-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  animation: riseUp 0.8s 0.45s ease both;
+  align-self: center;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hc-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #8B6914);
+  display: flex; align-items:center; justify-content:center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700;
+  color: #09090B;
+  margin-bottom: 20px;
+  border: 2px solid var(--gold-border);
+}
+
+.hc-name { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; margin-bottom:4px; }
+.hc-sub { font-size:0.78rem; color:var(--text2); margin-bottom:24px; }
+
+.hc-divider { border:none; border-top:1px solid var(--border); margin:20px 0; }
+
+.hc-stat { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+.hc-stat:last-of-type { border-bottom:none; }
+.hc-stat-label { font-size:0.75rem; color:var(--text3); letter-spacing:0.05em; }
+.hc-stat-val { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--gold); }
+
+.hc-links { display:flex; flex-direction:column; gap:8px; margin-top:24px; }
+.hc-link {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;
+  text-decoration:none; color:var(--text2);
+  font-size:0.78rem;
+  transition:all 0.2s;
+}
+.hc-link:hover { border-color:var(--gold); color:var(--gold); padding-left:18px; }
+
+/* ═══════════════ DIVIDER ═══════════════ */
+.ornament {
+  display:flex; align-items:center; justify-content:center;
+  gap:16px; padding:40px 0;
+  position:relative; z-index:2;
+}
+.ornament-line { flex:1; max-width:200px; height:1px; background:var(--border); }
+.ornament-icon { font-size:0.75rem; color:var(--gold); letter-spacing:0.2em; }
+
+/* ═══════════════ STATS BAR ═══════════════ */
+.stats-bar {
+  position:relative; z-index:2;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  padding:36px 48px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-cell {
+  text-align:center;
+  padding:16px;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.stat-cell:last-child { border-right:none; }
+.stat-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;
+  font-weight:700;
+  color:var(--gold);
+  line-height:1;
+  display:block;
+}
+.stat-sup { font-size:1.4rem; vertical-align:super; }
+.stat-lbl { font-size:0.72rem; color:var(--text3); letter-spacing:0.12em; text-transform:uppercase; margin-top:8px; }
+
+/* ═══════════════ SECTION COMMONS ═══════════════ */
+.sec { position:relative; z-index:2; }
+.sec-inner { max-width:1300px; margin:0 auto; padding:100px 48px; }
+
+.sec-header { margin-bottom:64px; }
+.sec-tag {
+  display:flex; align-items:center; gap:10px;
+  font-size:0.7rem; font-weight:500;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px;
+}
+.sec-tag::before { content:''; width:24px; height:1px; background:var(--gold); }
+.sec-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;
+  letter-spacing:-0.01em;
+  line-height:1.05;
+}
+.sec-title em { font-style:italic; color:var(--gold); }
+.sec-sub { color:var(--text2); font-size:0.92rem; line-height:1.8; max-width:480px; margin-top:12px; font-weight:300; }
+
+/* ═══════════════ SKILLS ═══════════════ */
+.skills-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+
+.skill-group { display:flex; flex-direction:column; gap:20px; }
+
+.skill-item {}
+.skill-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.skill-name-text { font-size:0.85rem; font-weight:500; color:var(--text); }
+.skill-pct { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:600; color:var(--gold); }
+
+.skill-bar-bg {
+  height:2px;
+  background:var(--border2);
+  border-radius:1px;
+  overflow:hidden;
+}
+.skill-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius:1px;
+  width:0;
+  transition:width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.skill-tags-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.stag {
+  font-size:0.68rem; padding:3px 10px;
+  border:1px solid var(--border2); border-radius:1px;
+  color:var(--text3); letter-spacing:0.05em;
+  transition:all 0.2s;
+}
+.stag:hover { border-color:var(--gold); color:var(--gold); }
+
+/* TOOLS */
+.tools-section { margin-top:60px; }
+.tools-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.tool-pill {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:9px 16px;
+  font-size:0.78rem; font-weight:500;
+  display:flex; align-items:center; gap:7px;
+  transition:all 0.2s;
+  cursor:default;
+}
+.tool-pill:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+/* ═══════════════ EXPERIENCE ═══════════════ */
+.timeline { position:relative; }
+.timeline::before {
+  content:'';
+  position:absolute; left:0; top:6px; bottom:6px;
+  width:1px;
+  background:linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.t-item { padding:0 0 52px 40px; position:relative; }
+.t-item:last-child { padding-bottom:0; }
+.t-dot {
+  position:absolute; left:-5px; top:4px;
+  width:11px; height:11px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  background:var(--bg);
+}
+.t-date { font-size:0.7rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.t-role { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; margin-bottom:3px; }
+.t-company { font-size:0.88rem; color:var(--gold); font-weight:500; margin-bottom:3px; }
+.t-loc { font-size:0.75rem; color:var(--text3); margin-bottom:18px; }
+.t-bullets { display:flex; flex-direction:column; gap:10px; }
+.t-bullet { display:flex; gap:12px; font-size:0.86rem; color:var(--text2); line-height:1.65; }
+.t-bullet::before { content:'◆'; color:var(--gold); font-size:0.5rem; margin-top:5px; flex-shrink:0; }
+.t-bullet strong { color:var(--text); font-weight:500; }
+
+/* ═══════════════ SERVICES / PRICING ═══════════════ */
+.pricing-table {
+  border:1px solid var(--border);
+  border-radius:2px;
+  overflow:hidden;
+}
+.pt-head {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.pt-row {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.pt-row:last-child { border-bottom:none; }
+.pt-row:hover { background:var(--surface); }
+
+.pt-cell {
+  padding:18px 20px;
+  font-size:0.82rem;
+  color:var(--text2);
+  border-right:1px solid var(--border);
+  display:flex; align-items:center;
+}
+.pt-cell:last-child { border-right:none; }
+.pt-cell.head {
+  font-size:0.7rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--text3);
+}
+.pt-cell.service-name { color:var(--text); font-weight:500; font-size:0.88rem; flex-direction:column; align-items:flex-start; gap:4px; }
+.pt-cell.service-name span { font-size:0.72rem; color:var(--text3); font-weight:400; }
+.pt-cell.price { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--gold); }
+.pt-cell.check { justify-content:center; }
+.check-y { color:var(--gold); font-size:0.9rem; }
+.check-n { color:var(--text3); font-size:0.9rem; }
+
+.featured-row { background:var(--gold-dim) !important; }
+.featured-row .pt-cell { border-right-color:var(--gold-border); }
+
+/* SERVICE CARDS */
+.service-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
+.svc-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:32px 28px;
+  position:relative; overflow:hidden;
+  transition:all 0.3s;
+}
+.svc-card::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:100%;
+  height:1px; background:var(--gold);
+  transition:right 0.4s ease;
+}
+.svc-card:hover { transform:translateY(-4px); border-color:var(--gold-border); box-shadow:0 20px 60px var(--shadow); }
+.svc-card:hover::after { right:0; }
+.svc-icon { font-size:1.6rem; margin-bottom:16px; display:block; }
+.svc-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; margin-bottom:10px; }
+.svc-desc { font-size:0.82rem; color:var(--text2); line-height:1.7; font-weight:300; margin-bottom:16px; }
+.svc-price { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); }
+
+/* ═══════════════ CASE STUDIES / RESULTS ═══════════════ */
+.cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.case-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:36px 32px;
+  position:relative; overflow:hidden;
+  transition:border-color 0.3s;
+}
+.case-card:hover { border-color:var(--gold-border); }
+.case-card::before {
+  content:'';
+  position:absolute; top:0; left:0;
+  width:3px; height:100%;
+  background:var(--gold);
+}
+
+.case-tag { font-size:0.7rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+.case-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; margin-bottom:8px; }
+.case-company { font-size:0.8rem; color:var(--text3); margin-bottom:20px; }
+.case-metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.case-metric-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:14px 16px;
+  text-align:center;
+}
+.case-metric-num { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--gold); display:block; }
+.case-metric-lbl { font-size:0.68rem; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-top:2px; }
+.case-text { font-size:0.82rem; color:var(--text2); line-height:1.7; font-weight:300; }
+
+/* ═══════════════ TESTIMONIALS ═══════════════ */
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.testi-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:32px 28px;
+  position:relative;
+  transition:all 0.3s;
+}
+.testi-card:hover { border-color:var(--gold-border); transform:translateY(-3px); }
+.testi-card::before {
+  content:'"';
+  position:absolute; top:20px; right:24px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem; line-height:1;
+  color:var(--gold-dim);
+  pointer-events:none;
+}
+.testi-stars { color:var(--gold); font-size:0.75rem; letter-spacing:3px; margin-bottom:16px; }
+.testi-text { font-size:0.88rem; color:var(--text2); line-height:1.75; font-style:italic; font-weight:300; margin-bottom:24px; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-av {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem; font-weight:700;
+  border:1px solid var(--gold-border);
+}
+.testi-name { font-weight:600; font-size:0.85rem; }
+.testi-role { font-size:0.72rem; color:var(--text3); margin-top:2px; }
+
+/* ═══════════════ FAQ ═══════════════ */
+.faq-list { display:flex; flex-direction:column; gap:0; }
+.faq-item {
+  border-bottom:1px solid var(--border);
+}
+.faq-q {
+  width:100%;
+  background:none; border:none; cursor:none;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 0;
+  text-align:left;
+  font-family:inherit; font-size:0.95rem; font-weight:500;
+  color:var(--text);
+  transition:color 0.2s;
+}
+.faq-q:hover { color:var(--gold); }
+.faq-icon {
+  width:22px; height:22px;
+  border:1px solid var(--border2);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem; color:var(--text3);
+  transition:all 0.3s;
+  flex-shrink:0;
+}
+.faq-item.open .faq-icon { border-color:var(--gold); color:var(--gold); transform:rotate(45deg); }
+.faq-a {
+  max-height:0; overflow:hidden;
+  font-size:0.86rem; color:var(--text2); line-height:1.75;
+  font-weight:300;
+  transition:max-height 0.4s ease, padding 0.3s;
+  padding:0;
+}
+.faq-item.open .faq-a { max-height:200px; padding-bottom:20px; }
+
+/* ═══════════════ BLOG ═══════════════ */
+.blog-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+.blog-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  overflow:hidden;
+  transition:all 0.3s;
+  cursor:default;
+}
+.blog-card:hover { border-color:var(--gold-border); transform:translateY(-4px); box-shadow:0 20px 50px var(--shadow); }
+.blog-thumb {
+  height:160px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem;
+  position:relative; overflow:hidden;
+}
+.blog-body { padding:24px; }
+.blog-tag { font-size:0.68rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.blog-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; line-height:1.3; margin-bottom:10px; }
+.blog-excerpt { font-size:0.8rem; color:var(--text2); line-height:1.65; font-weight:300; }
+.blog-meta { display:flex; gap:16px; margin-top:16px; font-size:0.72rem; color:var(--text3); align-items:center; }
+.blog-dot { width:3px; height:3px; border-radius:50%; background:var(--text3); }
+
+/* ═══════════════ CONTACT ═══════════════ */
+.contact-sec { background:var(--surface); border-top:1px solid var(--border); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+
+.contact-left h2 { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:700; line-height:1.05; margin-bottom:16px; }
+.contact-left h2 em { font-style:italic; color:var(--gold); }
+.contact-left p { color:var(--text2); font-size:0.9rem; line-height:1.8; font-weight:300; margin-bottom:40px; }
+
+.cm-list { display:flex; flex-direction:column; gap:10px; }
+.cm {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:2px; text-decoration:none; color:var(--text);
+  transition:all 0.2s;
+}
+.cm:hover { border-color:var(--gold); color:var(--gold); padding-left:22px; }
+.cm-ico { font-size:1rem; width:18px; text-align:center; }
+.cm-label { font-size:0.68rem; color:var(--text3); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1px; }
+.cm-val { font-size:0.86rem; font-weight:500; }
+
+/* FORM */
+.form-wrap { background:var(--card); border:1px solid var(--border); border-radius:2px; padding:40px; position:relative; }
+.form-wrap::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+.form-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; margin-bottom:28px; }
+
+.f-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.f-group { display:flex; flex-direction:column; gap:7px; }
+.f-group.full { grid-column:span 2; }
+.f-label { font-size:0.7rem; font-weight:500; color:var(--text3); text-transform:uppercase; letter-spacing:0.1em; }
+.f-inp, .f-sel, .f-ta {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:2px; padding:12px 14px;
+  color:var(--text); font-family:inherit; font-size:0.86rem;
+  outline:none; width:100%; transition:border-color 0.2s;
+}
+.f-inp:focus, .f-sel:focus, .f-ta:focus { border-color:var(--gold); }
+.f-ta { resize:vertical; min-height:100px; }
+.f-sel option { background:var(--card); }
+
+.f-submit {
+  width:100%; margin-top:4px;
+  background:var(--gold); color:#09090B;
+  border:none; border-radius:2px;
+  padding:15px; font-family:inherit;
+  font-size:0.82rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  cursor:none; transition:all 0.3s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.f-submit:hover { background:var(--gold-light); box-shadow:0 8px 28px rgba(201,168,76,0.3); }
+
+.f-success {
+  display:none; margin-top:12px;
+  background:var(--gold-dim); border:1px solid var(--gold-border);
+  border-radius:2px; padding:14px;
+  text-align:center; color:var(--gold);
+  font-size:0.84rem; font-weight:500; line-height:1.5;
+}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position:fixed; bottom:32px; right:32px;
+  z-index:400;
+  width:56px; height:56px;
+  background:#25D366; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  transition:all 0.3s;
+  animation:waPulse 3s ease infinite;
+}
+.wa-float:hover { transform:scale(1.1); box-shadow:0 12px 32px rgba(37,211,102,0.5); animation:none; }
+@keyframes waPulse { 0%,100%{box-shadow:0 8px 24px rgba(37,211,102,0.4)} 50%{box-shadow:0 8px 40px rgba(37,211,102,0.7)} }
+.wa-float svg { width:28px; height:28px; fill:white; }
+
+.wa-tooltip {
+  position:absolute; right:68px; top:50%;
+  transform:translateY(-50%);
+  background:var(--card); border:1px solid var(--border);
+  border-radius:2px; padding:8px 14px;
+  font-size:0.78rem; font-weight:500; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity 0.2s;
+  color:var(--text);
+}
+.wa-float:hover .wa-tooltip { opacity:1; }
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer {
+  position:relative; z-index:2;
+  border-top:1px solid var(--border);
+  padding:32px 48px;
+  max-width:1300px; margin:0 auto;
+  display:flex; justify-content:space-between;
+  align-items:center; flex-wrap:wrap; gap:16px;
+}
+.footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; }
+.footer-logo em { font-style:italic; color:var(--gold); }
+.footer-text { font-size:0.75rem; color:var(--text3); }
+.footer-links { display:flex; gap:24px; }
+.footer-links a { color:var(--text3); font-size:0.75rem; text-decoration:none; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold); }
+
+/* ═══════════════ REVEAL ═══════════════ */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+@keyframes riseUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:1024px) {
+  .hero { grid-template-columns:1fr; padding:100px 28px 60px; }
+  .hero-card { display:none; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); }
+  .stat-cell:nth-child(2) { border-right:none; }
+  .skills-layout,.cases-grid,.contact-grid { grid-template-columns:1fr; gap:48px; }
+  .testi-grid,.blog-grid,.service-cards { grid-template-columns:1fr 1fr; }
+  .sec-inner { padding:72px 28px; }
+  nav { padding:0 28px; }
+  footer { padding:28px; }
+}
+@media(max-width:640px) {
+  .testi-grid,.blog-grid,.service-cards { grid-template-columns:1fr; }
+  .pt-head,.pt-row { grid-template-columns:2fr 1fr 1fr; }
+  .pt-cell:nth-child(4),.pt-cell:nth-child(5) { display:none; }
+  .f-grid { grid-template-columns:1fr; }
+  .f-group.full { grid-column:span 1; }
+  .cases-grid { grid-template-columns:1fr; }
+  .nav-center { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cd"></div>
+<div class="cursor-ring" id="cr"></div>
+
+<!-- AMBIENT -->
+<div class="ambient amb1"></div>
+<div class="ambient amb2"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/971557683704" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Arbaz <em>Qureshi</em></div>
+  <ul class="nav-center">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+    <a href="#contact" class="nav-hire">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="sec" style="padding-top:0">
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      <span class="hero-eyebrow-text">Available for Projects · Dubai, UAE</span>
+      <span class="hero-eyebrow-dot"></span>
+    </div>
+    <h1 class="hero-name">Arbaz<br><em>Qureshi</em></h1>
+    <div class="hero-title">Digital Marketing Specialist &amp; Growth Strategist</div>
+    <p class="hero-bio">
+      Results-driven specialist with <strong>5+ years of experience</strong> bridging technical expertise and data-driven marketing. Proven track record of delivering <span class="highlight">120%+ organic traffic growth</span> and <span class="highlight">3× ROI on Google Ads</span> for businesses across Dubai.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-gold">🚀 Start a Project</a>
+      <a href="#results" class="btn-outline">📊 View Results</a>
+      <a href="https://wa.me/971557683704" class="btn-outline" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-avatar">AQ</div>
+      <div class="hc-name">Arbaz Qureshi</div>
+      <div class="hc-sub">Digital Marketing Specialist · Dubai</div>
+      <hr class="hc-divider">
+      <div class="hc-stat"><span class="hc-stat-label">Experience</span><span class="hc-stat-val">5+ Years</span></div>
+      <div class="hc-stat"><span class="hc-stat-label">Traffic Growth</span><span class="hc-stat-val">120%+</span></div>
+      <div class="hc-stat"><span class="hc-stat-label">Ads ROI</span><span class="hc-stat-val">3× Average</span></div>
+      <div class="hc-stat"><span class="hc-stat-label">Location</span><span class="hc-stat-val">Dubai, UAE</span></div>
+      <div class="hc-links">
+        <a href="mailto:infoarbazqur@gmail.com" class="hc-link">📧 infoarbazqur@gmail.com</a>
+        <a href="https://wa.me/971557683704" class="hc-link" target="_blank">📱 +971-55-768-3704</a>
+        <a href="https://linkedin.com/in/arbaz-qureshi01" class="hc-link" target="_blank">💼 linkedin.com/in/arbaz-qureshi01</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell reveal"><span class="stat-num">5<span class="stat-sup">+</span></span><div class="stat-lbl">Years Experience</div></div>
+  <div class="stat-cell reveal"><span class="stat-num">120<span class="stat-sup">%+</span></span><div class="stat-lbl">Organic Traffic Growth</div></div>
+  <div class="stat-cell reveal"><span class="stat-num">3<span class="stat-sup">×</span></span><div class="stat-lbl">Google Ads ROI</div></div>
+  <div class="stat-cell reveal"><span class="stat-num">3</span><div class="stat-lbl">Dubai Companies</div></div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Career History</div>
+      <h2 class="sec-title">Professional <em>Experience</em></h2>
+      <p class="sec-sub">Five years shaping digital growth across three Dubai-based companies.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Nov 2024 — Present</div>
+        <div class="t-role">Digital Marketing Specialist</div>
+        <div class="t-company">Junaid Group</div>
+        <div class="t-loc">📍 Dubai, UAE</div>
+        <div class="t-bullets">
+          <div class="t-bullet">Lead comprehensive digital marketing initiatives including SEO, SEM, and social media campaigns to enhance brand visibility and drive customer acquisition.</div>
+          <div class="t-bullet">Implement <strong>AI-powered marketing automation tools</strong> to optimize campaign performance and improve conversion rates.</div>
+          <div class="t-bullet">Manage multi-channel marketing strategies integrating web development expertise to create seamless user experiences.</div>
+          <div class="t-bullet">Analyze marketing metrics and KPIs to provide data-driven insights for strategic decision-making.</div>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Jan 2023 — Oct 2024</div>
+        <div class="t-role">Digital Marketing Consultant</div>
+        <div class="t-company">Royal Pioneer Logistics Services</div>
+        <div class="t-loc">📍 Dubai, UAE</div>
+        <div class="t-bullets">
+          <div class="t-bullet">Achieved <strong>120%+ growth in organic traffic</strong> through strategic SEO optimization and technical website improvements.</div>
+          <div class="t-bullet">Managed Google Ads campaigns generating <strong>3× ROI</strong> by optimizing ad spend, targeting strategies, and conversion funnels.</div>
+          <div class="t-bullet">Developed and executed social media marketing strategies resulting in significant increases in brand reach and engagement.</div>
+          <div class="t-bullet">Conducted comprehensive website audits and implemented technical SEO enhancements to improve search rankings.</div>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Dec 2020 — Dec 2022</div>
+        <div class="t-role">Digital Marketing Executive</div>
+        <div class="t-company">TMFX Technology LLC</div>
+        <div class="t-loc">📍 Dubai, UAE</div>
+        <div class="t-bullets">
+          <div class="t-bullet">Executed multi-channel digital marketing campaigns across SEO, PPC, email, and social media platforms.</div>
+          <div class="t-bullet">Built and optimized web applications that improved user engagement, conversion rates, and overall site performance.</div>
+          <div class="t-bullet">Performed system analysis to identify technical bottlenecks and implemented solutions to enhance digital infrastructure.</div>
+          <div class="t-bullet">Created compelling web content and landing pages optimized for search engines and user conversion.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills" style="background:var(--surface); border-top:1px solid var(--border);">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Expertise</div>
+      <h2 class="sec-title">Skills & <em>Proficiency</em></h2>
+      <p class="sec-sub">Full-spectrum digital marketing mastery — from strategy to hands-on execution.</p>
+    </div>
+    <div class="skills-layout">
+      <div class="skill-group" id="skillsLeft">
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">SEO / Search Engine Optimization</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95"></div></div>
+          <div class="skill-tags-row"><span class="stag">Technical SEO</span><span class="stag">On-Page</span><span class="stag">Link Building</span><span class="stag">Keyword Research</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Google Ads (PPC / SEM)</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+          <div class="skill-tags-row"><span class="stag">Search Ads</span><span class="stag">Display Ads</span><span class="stag">Remarketing</span><span class="stag">CRO</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Meta Ads (Facebook & Instagram)</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+          <div class="skill-tags-row"><span class="stag">Audience Targeting</span><span class="stag">A/B Testing</span><span class="stag">Pixel Setup</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Social Media Marketing (SMM)</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+          <div class="skill-tags-row"><span class="stag">LinkedIn</span><span class="stag">Content Strategy</span><span class="stag">Community Mgmt</span></div>
+        </div>
+      </div>
+      <div class="skill-group" id="skillsRight">
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Web Development (HTML/CSS/JS/WP)</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div>
+          <div class="skill-tags-row"><span class="stag">WordPress</span><span class="stag">Landing Pages</span><span class="stag">Performance Opt.</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Email & Content Marketing</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+          <div class="skill-tags-row"><span class="stag">HubSpot</span><span class="stag">Drip Campaigns</span><span class="stag">Copywriting</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">Analytics & CRO (GA4)</span><span class="skill-pct">91%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="91"></div></div>
+          <div class="skill-tags-row"><span class="stag">GA4</span><span class="stag">Search Console</span><span class="stag">Heatmaps</span><span class="stag">Funnels</span></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header"><span class="skill-name-text">AI-Powered Marketing Automation</span><span class="skill-pct">87%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="87"></div></div>
+          <div class="skill-tags-row"><span class="stag">ChatGPT Integration</span><span class="stag">Prompt Engineering</span><span class="stag">Automation</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-section reveal">
+      <div class="sec-tag" style="margin-bottom:16px;">Tools & Platforms</div>
+      <div class="tools-grid">
+        <div class="tool-pill">📊 Google Analytics 4</div>
+        <div class="tool-pill">🔍 Google Search Console</div>
+        <div class="tool-pill">🎯 Google Ads Manager</div>
+        <div class="tool-pill">📘 Meta Business Suite</div>
+        <div class="tool-pill">💼 LinkedIn Campaign Manager</div>
+        <div class="tool-pill">📧 HubSpot</div>
+        <div class="tool-pill">🔑 SEMrush</div>
+        <div class="tool-pill">🔑 Ahrefs</div>
+        <div class="tool-pill">🖥️ WordPress</div>
+        <div class="tool-pill">📅 Hootsuite</div>
+        <div class="tool-pill">🤖 ChatGPT / AI Tools</div>
+        <div class="tool-pill">📈 Hotjar / MS Clarity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS / CASE STUDIES -->
+<section class="sec" id="results">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Proven Results</div>
+      <h2 class="sec-title">Case <em>Studies</em></h2>
+      <p class="sec-sub">Real campaigns. Real numbers. Delivered for Dubai businesses.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-tag">SEO · Logistics</div>
+        <div class="case-title">Organic Traffic Transformation</div>
+        <div class="case-company">Royal Pioneer Logistics Services, Dubai</div>
+        <div class="case-metrics">
+          <div class="case-metric-card"><span class="case-metric-num">120%+</span><div class="case-metric-lbl">Traffic Growth</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">8mo</span><div class="case-metric-lbl">Time to Result</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">Top 3</span><div class="case-metric-lbl">Keywords Ranked</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">60%+</span><div class="case-metric-lbl">Bounce Rate Drop</div></div>
+        </div>
+        <div class="case-text">Complete technical SEO overhaul combined with strategic content production and authority link building. Resolved crawl issues, improved Core Web Vitals, and targeted high-intent logistics keywords.</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">Google Ads · PPC</div>
+        <div class="case-title">3× ROI Google Ads Campaign</div>
+        <div class="case-company">Royal Pioneer Logistics Services, Dubai</div>
+        <div class="case-metrics">
+          <div class="case-metric-card"><span class="case-metric-num">3×</span><div class="case-metric-lbl">Return on Ad Spend</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">40%</span><div class="case-metric-lbl">CPC Reduction</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">2.5×</span><div class="case-metric-lbl">Conversion Rate</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">Daily</span><div class="case-metric-lbl">Optimization</div></div>
+        </div>
+        <div class="case-text">Restructured entire Google Ads account — tightened audience targeting, negative keyword lists, and conversion funnel. Implemented smart bidding with custom intent audiences to maximize qualified leads.</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">Multi-Channel · Technology</div>
+        <div class="case-title">Full-Stack Digital Overhaul</div>
+        <div class="case-company">TMFX Technology LLC, Dubai</div>
+        <div class="case-metrics">
+          <div class="case-metric-card"><span class="case-metric-num">5+</span><div class="case-metric-lbl">Channels Managed</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">3×</span><div class="case-metric-lbl">Engagement Growth</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">Web</span><div class="case-metric-lbl">Apps Built</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">100%</span><div class="case-metric-lbl">Client Satisfaction</div></div>
+        </div>
+        <div class="case-text">End-to-end digital transformation integrating SEO, PPC, email campaigns, social media, and custom web development. Unified brand messaging across all channels for consistent customer experience.</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">AI Automation · Current Role</div>
+        <div class="case-title">AI-Powered Marketing Automation</div>
+        <div class="case-company">Junaid Group, Dubai</div>
+        <div class="case-metrics">
+          <div class="case-metric-card"><span class="case-metric-num">AI</span><div class="case-metric-lbl">Tools Integrated</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">50%+</span><div class="case-metric-lbl">Time Saved</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">Auto</span><div class="case-metric-lbl">Campaign Optimiz.</div></div>
+          <div class="case-metric-card"><span class="case-metric-num">KPI</span><div class="case-metric-lbl">Data Dashboards</div></div>
+        </div>
+        <div class="case-text">Implemented AI-powered workflows using ChatGPT integration and smart automation tools to streamline campaign management, content generation, and performance reporting across all digital channels.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & PRICING TABLE -->
+<section class="sec" id="services" style="background:var(--surface); border-top:1px solid var(--border);">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Packages & Pricing</div>
+      <h2 class="sec-title">Services & <em>Rates</em></h2>
+      <p class="sec-sub">Transparent, AED-denominated pricing. Flexible for one-time projects or ongoing retainers.</p>
+    </div>
+
+    <!-- PRICING COMPARISON TABLE -->
+    <div class="pricing-table reveal" style="margin-bottom:48px;">
+      <div class="pt-head">
+        <div class="pt-cell head">Service</div>
+        <div class="pt-cell head">Price (AED)</div>
+        <div class="pt-cell head">Type</div>
+        <div class="pt-cell head">Reporting</div>
+        <div class="pt-cell head">Dedicated</div>
+      </div>
+      <div class="pt-row featured-row">
+        <div class="pt-cell service-name">⭐ Complete Digital Package<span>SEO + Ads + Social + Content</span></div>
+        <div class="pt-cell price">700+ / mo</div>
+        <div class="pt-cell">Monthly</div>
+        <div class="pt-cell check"><span class="check-y">✦ Monthly</span></div>
+        <div class="pt-cell check"><span class="check-y">✦</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">SEO Audit & Strategy<span>Full audit + 3-month plan</span></div>
+        <div class="pt-cell price">300+</div>
+        <div class="pt-cell">One-time</div>
+        <div class="pt-cell check"><span class="check-y">✦ Full Report</span></div>
+        <div class="pt-cell check"><span class="check-n">—</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">Google Ads Management<span>Setup, optimize & report</span></div>
+        <div class="pt-cell price">400+ / mo</div>
+        <div class="pt-cell">Monthly</div>
+        <div class="pt-cell check"><span class="check-y">✦ Weekly</span></div>
+        <div class="pt-cell check"><span class="check-y">✦</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">Meta Ads (FB & Instagram)<span>Campaign strategy & management</span></div>
+        <div class="pt-cell price">350+ / mo</div>
+        <div class="pt-cell">Monthly</div>
+        <div class="pt-cell check"><span class="check-y">✦ Weekly</span></div>
+        <div class="pt-cell check"><span class="check-y">✦</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">Website Design & Dev<span>Responsive, SEO-ready</span></div>
+        <div class="pt-cell price">800+</div>
+        <div class="pt-cell">One-time</div>
+        <div class="pt-cell check"><span class="check-n">—</span></div>
+        <div class="pt-cell check"><span class="check-y">✦</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">Social Media Management<span>Daily posting + engagement</span></div>
+        <div class="pt-cell price">300+ / mo</div>
+        <div class="pt-cell">Monthly</div>
+        <div class="pt-cell check"><span class="check-y">✦ Monthly</span></div>
+        <div class="pt-cell check"><span class="check-n">—</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">Email & WhatsApp Marketing<span>Automation + campaigns</span></div>
+        <div class="pt-cell price">250+ / mo</div>
+        <div class="pt-cell">Monthly</div>
+        <div class="pt-cell check"><span class="check-y">✦ Monthly</span></div>
+        <div class="pt-cell check"><span class="check-n">—</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell service-name">AI Marketing Automation<span>ChatGPT + workflow setup</span></div>
+        <div class="pt-cell price">500+</div>
+        <div class="pt-cell">Project</div>
+        <div class="pt-cell check"><span class="check-n">—</span></div>
+        <div class="pt-cell check"><span class="check-y">✦</span></div>
+      </div>
+    </div>
+
+    <div class="service-cards">
+      <div class="svc-card reveal">
+        <span class="svc-icon">🔍</span>
+        <div class="svc-title">Search & SEO</div>
+        <div class="svc-desc">Proven 120%+ organic traffic growth through technical optimization, content strategy, and authority building.</div>
+        <div class="svc-price">From 300 AED</div>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-icon">📢</span>
+        <div class="svc-title">Paid Advertising</div>
+        <div class="svc-desc">Google & Meta campaigns with a track record of 3× ROI. Data-driven targeting, zero wasted ad spend.</div>
+        <div class="svc-price">From 350 AED / mo</div>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-icon">🤖</span>
+        <div class="svc-title">AI Automation</div>
+        <div class="svc-desc">ChatGPT integration and smart workflows that scale your marketing output without scaling your team.</div>
+        <div class="svc-price">From 500 AED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testimonials">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Social Proof</div>
+      <h2 class="sec-title">Client <em>Testimonials</em></h2>
+      <p class="sec-sub">What clients say about working with me.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Arbaz completely transformed our online presence. The SEO work alone brought us more qualified leads in 6 months than we'd seen in 2 years. Exceptional communicator and true professional.</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(201,168,76,0.1);color:var(--gold);">SK</div>
+          <div><div class="testi-name">Saqib Khan</div><div class="testi-role">Director, Logistics Firm · Dubai</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Our Google Ads campaigns were burning budget with zero ROI. Arbaz restructured everything within a week — we're now getting 3× our previous results with the same spend. Highly recommend.</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(201,168,76,0.1);color:var(--gold);">RA</div>
+          <div><div class="testi-name">Reem Al-Ansari</div><div class="testi-role">Marketing Manager · UAE</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">What sets Arbaz apart is the rare combination of technical skill and marketing creativity. He rebuilt our website, optimized it for SEO, and set up automated campaigns — all seamlessly.</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(201,168,76,0.1);color:var(--gold);">FM</div>
+          <div><div class="testi-name">Faisal Mahmood</div><div class="testi-role">CEO, Tech Startup · Dubai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="sec" id="blog" style="background:var(--surface);border-top:1px solid var(--border);">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Knowledge Hub</div>
+      <h2 class="sec-title">Marketing <em>Insights</em></h2>
+      <p class="sec-sub">Practical guides and strategies from 5+ years of hands-on experience in Dubai's digital market.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#1a1408,#2d2010);">🔍</div>
+        <div class="blog-body">
+          <div class="blog-tag">SEO Strategy</div>
+          <div class="blog-title">How I Achieved 120%+ Traffic Growth for a Dubai B2B Company</div>
+          <div class="blog-excerpt">A step-by-step breakdown of the technical SEO audit, content strategy, and link-building approach that doubled organic traffic in under 8 months.</div>
+          <div class="blog-meta"><span>Arbaz Qureshi</span><span class="blog-dot"></span><span>12 min read</span><span class="blog-dot"></span><span>SEO</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#100a18,#1e1028);">📢</div>
+        <div class="blog-body">
+          <div class="blog-tag">Google Ads</div>
+          <div class="blog-title">The Google Ads Restructure That Delivered 3× ROI (With Zero Extra Budget)</div>
+          <div class="blog-excerpt">Most companies waste 40–60% of their ad spend. Here's the exact audit process and restructure framework that unlocked 3× returns without increasing budget.</div>
+          <div class="blog-meta"><span>Arbaz Qureshi</span><span class="blog-dot"></span><span>9 min read</span><span class="blog-dot"></span><span>PPC</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#08100a,#101e12);">🤖</div>
+        <div class="blog-body">
+          <div class="blog-tag">AI & Automation</div>
+          <div class="blog-title">5 AI Marketing Automations Every Dubai Business Should Implement in 2025</div>
+          <div class="blog-excerpt">From ChatGPT-powered content workflows to AI-driven bid management — the automations that are saving my clients 10+ hours per week while improving results.</div>
+          <div class="blog-meta"><span>Arbaz Qureshi</span><span class="blog-dot"></span><span>7 min read</span><span class="blog-dot"></span><span>AI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="sec-inner">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Common Questions</div>
+      <h2 class="sec-title">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div style="max-width:760px;">
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How quickly can I expect to see results?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">For Google Ads and Meta Ads, results are typically visible within 2–4 weeks once campaigns are live and optimized. SEO is a longer-term strategy — expect meaningful improvements in 3–6 months, with substantial growth by month 8–12. I provide weekly/monthly reports so you always know what's happening.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do you work with businesses outside the UAE?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Absolutely. I work remotely with clients across the GCC, India, UK, and beyond. The majority of my work is done digitally, so geography is no barrier. All communication is in English or Hindi/Urdu as preferred.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What is your minimum engagement period?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">For ongoing retainers (SEO, social media, ads management), I recommend a minimum of 3 months to see meaningful results and justify the investment. One-time projects like audits, website design, or AI setup have no minimum period.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Will I have visibility into my campaigns and spending?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes — full transparency is a core principle. You retain ownership of all your ad accounts. I provide regular reports with clear metrics, and you can request access to live dashboards at any time. No black boxes.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can you handle both strategy and execution?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes — this is one of my strongest differentiators. With a background in both web development and marketing, I can develop the strategy and implement it end-to-end, including technical website improvements, ad campaigns, content creation, and automation workflows.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How do we get started?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Send me a message via the contact form, email, or WhatsApp below. We'll schedule a free 30-minute discovery call to understand your goals and challenges. I'll then prepare a custom proposal — no commitment required until you're fully satisfied with the scope and pricing.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contact">
+  <div class="sec-inner">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="sec-tag" style="margin-bottom:20px;">Let's Work Together</div>
+        <h2>Start Your <em>Project</em></h2>
+        <p>Free 30-minute consultation — no commitment required. I respond within 24 hours. Let's talk about your goals and how we can achieve them.</p>
+        <div class="cm-list">
+          <a href="mailto:infoarbazqur@gmail.com" class="cm">
+            <span class="cm-ico">📧</span>
+            <div><div class="cm-label">Email</div><div class="cm-val">infoarbazqur@gmail.com</div></div>
+            <span style="margin-left:auto;color:var(--text3);">→</span>
+          </a>
+          <a href="https://wa.me/971557683704" class="cm" target="_blank">
+            <span class="cm-ico">💬</span>
+            <div><div class="cm-label">WhatsApp</div><div class="cm-val">+971-55-768-3704</div></div>
+            <span style="margin-left:auto;color:var(--text3);">→</span>
+          </a>
+          <a href="https://linkedin.com/in/arbaz-qureshi01" class="cm" target="_blank">
+            <span class="cm-ico">💼</span>
+            <div><div class="cm-label">LinkedIn</div><div class="cm-val">linkedin.com/in/arbaz-qureshi01</div></div>
+            <span style="margin-left:auto;color:var(--text3);">→</span>
+          </a>
+          <div class="cm" style="cursor:default;">
+            <span class="cm-ico">📍</span>
+            <div><div class="cm-label">Location</div><div class="cm-val">Dubai, UAE · Available Remotely</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-wrap">
+          <div class="form-title">📋 Send a Project Brief</div>
+          <div class="f-grid" id="contactForm">
+            <div class="f-group">
+              <label class="f-label">Your Name *</label>
+              <input class="f-inp" type="text" placeholder="Full Name" id="fname">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Company</label>
+              <input class="f-inp" type="text" placeholder="Company / Brand">
+            </div>
+            <div class="f-group full">
+              <label class="f-label">Email or WhatsApp *</label>
+              <input class="f-inp" type="text" placeholder="email@company.com or +971 number" id="femail">
+            </div>
+            <div class="f-group full">
+              <label class="f-label">Service Required *</label>
+              <select class="f-sel" id="fservice">
+                <option value="">Select a service...</option>
+                <option>Complete Digital Marketing Package</option>
+                <option>SEO Audit & Strategy</option>
+                <option>Google Ads Management</option>
+                <option>Meta Ads (Facebook & Instagram)</option>
+                <option>LinkedIn Optimization</option>
+                <option>Website Design & Development</option>
+                <option>Email & WhatsApp Marketing</option>
+                <option>Social Media Management</option>
+                <option>AI Marketing Automation</option>
+                <option>Content Writing & Copywriting</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Budget (AED)</label>
+              <select class="f-sel">
+                <option value="">Select budget...</option>
+                <option>300 – 700 AED / month</option>
+                <option>700 – 1,500 AED / month</option>
+                <option>1,500 – 3,000 AED / month</option>
+                <option>3,000+ AED / month</option>
+                <option>One-time project</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Timeline</label>
+              <select class="f-sel">
+                <option value="">When to start?</option>
+                <option>ASAP</option>
+                <option>Within 2 weeks</option>
+                <option>This month</option>
+                <option>Next month</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+            <div class="f-group full">
+              <label class="f-label">Project Details</label>
+              <textarea class="f-ta" placeholder="Tell me about your business, goals, and current challenges..."></textarea>
+            </div>
+            <div class="f-group full">
+              <button class="f-submit" onclick="handleSubmit()">🚀 Send Project Brief</button>
+              <div class="f-success" id="fSuccess">
+                ✅ Message received! I'll reply within 24 hours.<br>For faster response, reach out on WhatsApp: +971-55-768-3704
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Arbaz <em>Qureshi</em></div>
+  <div class="footer-text">© 2025 · Digital Marketing Specialist · Dubai, UAE</div>
+  <div class="footer-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const cd = document.getElementById('cd');
+const cr = document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cd.style.left=mx+'px'; cd.style.top=my+'px'; });
+(function animCursor(){
+  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+  cr.style.left=rx+'px'; cr.style.top=ry+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.faq-q,.tool-pill,.stag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cr.style.width='48px'; cr.style.height='48px'; cr.style.borderColor='var(--gold)'; });
+  el.addEventListener('mouseleave',()=>{ cr.style.width='32px'; cr.style.height='32px'; cr.style.borderColor='rgba(201,168,76,0.5)'; });
+});
+
+/* ── THEME TOGGLE ── */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*60);
+  });
+}, { threshold:0.08 });
+reveals.forEach(el=>io.observe(el));
+
+/* ── SKILL BARS ── */
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        setTimeout(()=>{ bar.style.width = bar.dataset.width + '%'; }, 200);
+      });
+      barIO.unobserve(e.target);
+    }
+  });
+}, { threshold:0.2 });
+document.querySelectorAll('.skill-group').forEach(g=>barIO.observe(g));
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow =
+    window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+});
+
+/* ── FORM SUBMIT ── */
+function handleSubmit(){
+  const n=document.getElementById('fname').value.trim();
+  const e=document.getElementById('femail').value.trim();
+  const s=document.getElementById('fservice').value;
+  if(!n||!e||!s){ alert('Please fill in: Name, Email/WhatsApp, and Service.'); return; }
+  const btn=document.querySelector('.f-submit');
+  btn.disabled=true; btn.style.opacity='0.5';
+  document.getElementById('fSuccess').style.display='block';
+  document.getElementById('fSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── COUNTER ANIMATION ── */
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const txt = el.textContent;
+    const num = parseFloat(txt.replace(/[^0-9.]/g,''));
+    if(isNaN(num)||num===0) return;
+    let start=0; const dur=1800;
+    const step=timestamp=>{
+      if(!start) start=timestamp;
+      const p=Math.min((timestamp-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      const val=ease*num;
+      el.innerHTML = el.innerHTML.replace(/[\d.]+/, num%1===0?Math.round(val):val.toFixed(1));
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const statsIO=new IntersectionObserver(e=>{ if(e[0].isIntersecting){animateCounters();statsIO.disconnect();} },{threshold:0.5});
+statsIO.observe(document.querySelector('.stats-bar'));
+</script>
+</body>
+</html>
